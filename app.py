@@ -95,10 +95,12 @@ with left_col:
     st.subheader("🗺️ Spatial Distribution & Hotspot Map")
     
     # Center map over Ernakulam, Kerala
+    carto_key = st.secrets["CARTO_API_KEY"]
     m = folium.Map(
         location=[10.00, 76.35],
         zoom_start=10,
-        tiles="CartoDB positron"
+        tiles=f"https://basemaps.cartocdn.com/light_all/{{z}}/{{x}}/{{y}}.png?key={carto_key}",
+        attr='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>'
     )
     
     # Render GeoJSON Boundaries if file is provided
